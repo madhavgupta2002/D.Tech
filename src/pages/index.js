@@ -78,10 +78,13 @@ export default function Home() {
 
       <section className="mx-auto max-w-7xl px-4 pb-12">
         <img
-          src="/assets/img/bg.png"
+          src="/assets/img/bg.webp"
           alt="Illustration of the Delhi Technological University campus"
           className="w-full rounded-lg border object-cover"
+          width={1920}
+          height={432}
           loading="lazy"
+          decoding="async"
         />
       </section>
     </>
