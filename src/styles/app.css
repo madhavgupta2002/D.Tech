@@ -67,3 +67,10 @@
     @apply bg-background text-foreground antialiased;
   }
 }
+
+/* The desktop paper list and reader scroll independently. */
+@media screen and (min-width: 1024px) {
+  body:has(.question-paper-grid) {
+    overflow: hidden;
+  }
+}

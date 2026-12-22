@@ -235,7 +235,7 @@ export default function QuestionPapers() {
         <meta name="description" content="Previous year question papers for Delhi Technological University semester exams." />
         <link rel="preload" href="/js/drive.js" as="script" />
       </Head>
-      <div className="grid gap-4 px-4 py-4 lg:h-[calc(100dvh-3.5rem)] lg:min-h-[36rem] lg:grid-cols-[minmax(0,1fr)_minmax(24rem,38vw)]">
+      <div className="question-paper-grid grid gap-4 px-4 pt-4 lg:h-[calc(100dvh-3.5rem-1px)] lg:grid-rows-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(24rem,38vw)]">
         <div ref={pane} className="flex min-h-0 flex-col gap-2 lg:overflow-y-auto lg:pr-1">
           <h1 className="text-xl font-bold tracking-tight">Question Papers</h1>
           <SearchBox state={state} names={names} />

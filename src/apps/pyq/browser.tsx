@@ -6,7 +6,7 @@ import { PDFViewer } from "@/apps/pyq/components/pdf-viewer";
 import { SearchBar, type Department } from "@/apps/pyq/components/search-bar";
 import { subjectsData, labData } from "@/apps/pyq/lib/data";
 import { GroupedSubjects } from "@/apps/pyq/lib/types";
-import { BookOpen, Linkedin, Beaker, ArrowLeft } from "lucide-react";
+import { BookOpen, Beaker, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -52,12 +52,6 @@ export function Browser({ mode }: { mode: "pyq" | "lab" }) {
           <BookOpen className="h-6 w-6 text-primary" aria-hidden="true" />
           <h1 className="text-xl font-bold sm:text-2xl">{mode === "pyq" ? "DTU PYQ Solutions" : "DTU Lab Manuals"}</h1>
         </div>
-        <Button asChild size="sm" className="self-start sm:self-auto">
-          <a href="https://www.linkedin.com/in/madhavgupta2002" target="_blank" rel="noopener noreferrer">
-            Made by Madhav Gupta
-            <Linkedin className="ml-2 h-4 w-4" aria-hidden="true" />
-          </a>
-        </Button>
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:grid-cols-[450px_minmax(0,1fr)]">

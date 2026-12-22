@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { Bug, ChevronDown, Linkedin, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
@@ -55,7 +55,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-1 px-2 sm:gap-4 sm:px-4">
         <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight">
           <span className="rounded-md bg-brand px-1.5 py-0.5 text-sm font-extrabold text-white">D.</span>
           <span>Tech</span>
@@ -69,7 +69,16 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-1">
+          <a href="mailto:madhavgupta_co21a5_07@dtu.ac.in" aria-label="Report a bug" title="Report a bug"
+            className="hidden h-10 w-10 items-center justify-center rounded-md hover:bg-accent sm:inline-flex">
+            <Bug className="h-4 w-4" aria-hidden="true" />
+          </a>
           <ThemeToggle />
+          <a href="https://www.linkedin.com/in/madhavgupta2002/" target="_blank" rel="noopener noreferrer"
+            aria-label="Madhav Gupta on LinkedIn"
+            className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-md bg-primary px-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 sm:px-3 sm:text-sm">
+            Madhav Gupta <Linkedin className="h-4 w-4" aria-hidden="true" />
+          </a>
           <button
             type="button"
             className="inline-flex h-10 w-10 items-center justify-center rounded-md hover:bg-accent lg:hidden"
@@ -90,6 +99,7 @@ export function SiteHeader() {
           {NAV_ITEMS.map((item) => (
             <NavLink key={item.href} item={item} className={cn(linkClass, "block")} onClick={() => setOpen(false)} />
           ))}
+          <a href="mailto:madhavgupta_co21a5_07@dtu.ac.in" className={cn(linkClass, "block")}>Report a bug</a>
         </nav>
       )}
     </header>
