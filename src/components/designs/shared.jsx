@@ -1,7 +1,7 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, Download, Search, X } from 'lucide-react'
+import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, Download, ExternalLink, Search, X } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { PdfFrame } from '@/components/designs/pdf-frame'
@@ -139,9 +139,10 @@ export function SubjectPicker({ state, className, alignRight, facet = 'subject' 
     const matches = facetOptions(facet, counts, value)
       .map((o) => (names ? { ...o, label: `${o.value} · ${names[o.value] || ''}` } : o))
       .filter((o) => tokens.every((t) => o.label.toLowerCase().includes(t)))
-    // Names that start with the typed text come first.
+    // Keep subject codes ranked like the filtered results.
     const starts = (o) => o.label.toLowerCase().startsWith(tokens.join(' '))
-    if (tokens.length) matches.sort((a, b) => starts(b) - starts(a))
+    if (facet === "code") matches.sort((a, b) => b.count - a.count || a.value.localeCompare(b.value))
+    else if (tokens.length) matches.sort((a, b) => starts(b) - starts(a))
     return tokens.length ? matches : [{ value: '', label: all }, ...matches]
   }, [open, text, counts, value, names, facet, all])
 
@@ -283,6 +284,9 @@ export function PaperLinks({ paper }) {
   const link = cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'gap-1.5 bg-card px-2.5')
   return (
     <>
+      <a href={paper.openUrl} target="_blank" rel="noopener noreferrer" className={link} aria-label="Open paper in Google Drive">
+        <ExternalLink className="h-4 w-4" aria-hidden="true" /> Open
+      </a>
       <a href={paper.downloadUrl} target="_blank" rel="noopener noreferrer" className={link} aria-label="Download PDF">
         <Download className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">Download</span>
       </a>

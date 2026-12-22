@@ -11,8 +11,10 @@ export function SiteLayout({ children, gaId }: { children: React.ReactNode; gaId
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-          <SiteHeader />
-          {children}
+          <div className="min-h-screen">
+            <SiteHeader />
+            {children}
+          </div>
         </ThemeProvider>
         <GoogleAnalytics GA_MEASUREMENT_ID={gaId} />
       </body>

@@ -208,11 +208,11 @@ export default function QuestionPapers() {
   const desktop = useMediaQuery('(min-width: 1024px)')
   const pane = useRef(null)
   const names = useMemo(() => codeNames(papers || []), [papers])
-  // Grouped by subject code: in code order, or best match first while searching.
+  // Count only papers matching the current search and filters.
   const groups = useMemo(() => {
     const g = groupBy(results, 'key')
-    return active.q.trim() ? g : g.sort((a, b) => a.name.localeCompare(b.name))
-  }, [results, active.q])
+    return g.sort((a, b) => b.papers.length - a.papers.length || a.name.localeCompare(b.name))
+  }, [results])
   const ordered = useMemo(() => groups.flatMap((g) => g.papers), [groups])
   const { visible, sentinel, hasMore } = useProgressive(groups, 30)
 

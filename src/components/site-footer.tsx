@@ -14,7 +14,6 @@ export function SiteFooter() {
           >
             Madhav Gupta <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
-          {" "}· UI contributions by Mrinal Deb
         </p>
         <a
           href="mailto:madhavgupta_co21a5_07@dtu.ac.in"

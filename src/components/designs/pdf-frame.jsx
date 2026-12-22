@@ -24,6 +24,7 @@ function loadPdfjs() {
 function Pages({ paper }) {
   const ref = useRef(null)
   const [status, setStatus] = useState('loading')
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     let cancelled = false
@@ -61,13 +62,21 @@ function Pages({ paper }) {
       task?.destroy()
       box.replaceChildren()
     }
-  }, [paper])
+  }, [paper, attempt])
 
   return (
     <>
       {status === 'loading' && <p className="absolute inset-0 grid place-items-center text-sm text-muted-foreground">Loading PDF</p>}
       <div ref={ref} className={cn('absolute inset-0 space-y-3 overflow-auto p-3', status === 'failed' && 'hidden')} />
-      {status === 'failed' && <iframe src={paper.previewUrl} title={paper.name} className="absolute inset-0 h-full w-full" />}
+      {status === 'failed' && (
+        <div className="absolute inset-0 flex flex-col">
+          <div className="flex flex-wrap items-center justify-center gap-3 bg-card p-2 text-sm">
+            <button className="underline" onClick={() => { setStatus('loading'); setAttempt(a => a + 1) }}>Retry preview</button>
+            <a className="underline" href={paper.openUrl} target="_blank" rel="noopener noreferrer">Open in Google Drive</a>
+          </div>
+          <iframe src={paper.previewUrl} title={paper.name} className="min-h-0 w-full flex-1" />
+        </div>
+      )}
     </>
   )
 }
