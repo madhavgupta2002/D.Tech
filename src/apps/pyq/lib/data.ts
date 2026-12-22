@@ -174,109 +174,109 @@ export const subjectsData: SubjectData = {
 export const labData: LabData = {
     "AC101": {
         "name": "Applied Chemistry",
-        "link": "https://drive.google.com/file/d/1cMIAhJI4x7q24Vgv-IJjTbiBHzklROZa/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/10ag9KyCJcGZzRWH2SyDthvqo5zvq9QNe/view?usp=drive_link",
         "type": "lab manual",
         "semester": "1"
     },
     "AP101": {
         "name": "Applied Physics",
-        "link": "https://drive.google.com/file/d/1XTZmIW1P4HqLAyLDl7GxtmLF-VMJnBqs/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/1QoxxKAZFAvTWOGOSoB3_6UoYs-FhvvAF/view?usp=drive_link",
         "type": "lab manual",
         "semester": "1"
     },
     "AP102": {
         "name": "Applied Physics",
-        "link": "https://drive.google.com/file/d/16dRkm81L1DKgDheEGE-gZff7BERGISEm/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/1lz0mdMze2khBjtm91ReQuER61NWnS3Rz/view?usp=drive_link",
         "type": "lab manual",
         "semester": "2"
     },
     "CO101": {
         "name": "Programming Fundamentals",
-        "link": "https://drive.google.com/file/d/1DHcNZA02laWH_Tzv_uir_DtvexQaKF6X/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/1mhkJ8tYXCcZHj1y8ROGTHJW6V6YsDi9N/view?usp=drive_link",
         "type": "lab manual",
         "semester": "1"
     },
     "CO202": {
         "name": "Database Management System",
-        "link": "https://drive.google.com/file/d/1WpHmk0dUxyXzkpyr_8D7WP_doecZVOwQ/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/1Od0ysZ3VZwRvFd9QWqcgL3nUGvlZEMLB/view?usp=drive_link",
         "type": "lab manual",
         "semester": "4"
     },
     "CO203": {
         "name": "Object Oriented Programming",
-        "link": "https://drive.google.com/file/d/1xhkAUmGWprOhRSM-hczEjSevPEejXPLE/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/1j8KpnqM-Y7InLaLi9jcg9H4UjYEPBe-L/view?usp=drive_link",
         "type": "lab manual",
         "semester": "3"
     },
     "CO204": {
         "name": "Operating System Design",
-        "link": "https://drive.google.com/file/d/1UCtQ5taZCCU0BYZ93uO_PAC6YF5sET3P/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/1HoSo8spfupe-CWPJL4xodOBY_YvMAH4V/view?usp=drive_link",
         "type": "lab manual",
         "semester": "4"
     },
     "CO301": {
         "name": "Software Engineering",
-        "link": "https://drive.google.com/file/d/1ND8ZblfGlftNVV2B_-ChCm6nfvP-_ADG/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/123ftMQxF8nRmkXzp-FePQ65VzmRxPQTk/view?usp=drive_link",
         "type": "lab manual",
         "semester": "5"
     },
     "CO302": {
         "name": "Compiler Design",
-        "link": "https://drive.google.com/file/d/16e0y5vvXI7QdvzjXocU2EW6QYMwarPsE/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/1QkW8o2dcw1J5zmHSwntUfgAN7pIafSMa/view?usp=drive_link",
         "type": "lab manual",
         "semester": "6"
     },
     "CO306": {
         "name": "Computer Networks",
-        "link": "https://drive.google.com/file/d/19SVhJ3-kVU-WwZ_9OvxQia1n5wszYDQN/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/1ow-Z_AGKWxlvpB98nrgaRCxmHFB2v5Gq/view?usp=drive_link",
         "type": "lab manual",
         "semester": "6"
     },
     "CO313": {
         "name": "Computer Graphics",
-        "link": "https://drive.google.com/file/d/1zGcM_KnPvXbWR9DnlP5WoFQ8m_Uy6B6u/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/11HAu9Y96wsTHjbq7Ke3p69uoGCXBjY7r/view?usp=drive_link",
         "type": "lab manual",
         "semester": "5"
     },
     "CO326": {
         "name": "Object Oriented Software Engineering",
-        "link": "https://drive.google.com/file/d/15ET8wK6l9CSkCzkkaRNXG04qBzEoTgwl/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/1EFxdZNUo-GwOlcYDjAExuyJQKBEzVJo3/view?usp=drive_link",
         "type": "lab manual",
         "semester": "6"
     },
     "CO427": {
         "name": "Web Technology",
-        "link": "https://drive.google.com/file/d/1LVZEOk6LYOadA5b8KeJFL3JHWmmWQTL0/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/1yTpMqs4fQkRbpgLDUih-yl1Oo1_43_b-/view?usp=drive_link",
         "type": "lab manual",
         "semester": "7"
     },
     "CO433": {
         "name": "Distributed Systems",
-        "link": "https://drive.google.com/file/d/1Ilaox1V8rNjm-6kXJMh_GIMCtI5PqnBS/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/1_QzwCeZIn7qeSPwjvnIWhLjCei8cUEv_/view?usp=drive_link",
         "type": "lab manual",
         "semester": "7"
     },
     "EC261": {
         "name": "Analog Electronics",
-        "link": "https://drive.google.com/file/d/1vN8uUIzHu5haHjo0wyPKYKD6KP8dm2W8/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/1DPX6DvKhWtq52bu8n3PTWeff79kpADR9/view?usp=drive_link",
         "type": "lab manual",
         "semester": "3"
     },
     "EC262": {
         "name": "Digital Electronics",
-        "link": "https://drive.google.com/file/d/1wQN00Lje8uib4U90SjD7LQfD6Bc0AbtJ/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/1PafO0RMoSUKEhKM1SmsQK5ig1OvOwpKz/view?usp=drive_link",
         "type": "lab manual",
         "semester": "4"
     },
     "EC262P": {
         "name": "Digital Electronics",
-        "link": "https://drive.google.com/file/d/1GRMo5xYBs0mXBZi3bKKLePdHYzKnUwHo/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/1OK2WegWCLvAi7oVsRtz3-2A9g_xBCAdN/view?usp=drive_link",
         "type": "lab manual",
         "semester": "4"
     },
     "ME103": {
         "name": "Workshop Practice",
-        "link": "https://drive.google.com/file/d/1-dbPdW8G3RTRmVhQkBZkoCaJ9SYzgpkC/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/1GeO5zuw6mEj2gqpsWxWNOWrAul9asIpq/view?usp=drive_link",
         "type": "lab manual",
         "semester": "1"
     }
