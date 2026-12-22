@@ -2,42 +2,49 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
-type NavItem = { label: string; href: string; external?: boolean; static?: boolean };
+type NavItem = { label: string; href: string };
 
-// `static` pages live in public/ and need a full page load; `external` ones are separate sites.
-export const NAV_ITEMS: NavItem[] = [
-  { label: "DateSheet", href: "/datesheet" },
-  { label: "Result", href: "/result" },
-  { label: "Timetable", href: "/timetable" },
-  { label: "Subject Analysis", href: "/subject-analysis/index.html", static: true },
-  { label: "PYQ Solutions", href: "/pyq" },
-  { label: "Placement Stats", href: "https://dtu-tnp.vercel.app/", external: true },
-  { label: "MOOC Practice", href: "https://swayam-quiz.vercel.app/", external: true },
+const PYQ_ITEMS: NavItem[] = [
+  { label: "Question Papers", href: "/question-papers" },
+  { label: "Solutions", href: "/pyq" },
+];
+const NAV_ITEMS: NavItem[] = [
+  { label: "Lab Manuals", href: "/lab-manuals" },
+  { label: "Archive", href: "/archive" },
 ];
 
 function NavLink({ item, className, onClick }: { item: NavItem; className?: string; onClick?: () => void }) {
-  if (item.external) {
-    return (
-      <a href={item.href} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick}>
-        {item.label}
-      </a>
-    );
-  }
-  if (item.static) {
-    return (
-      <a href={item.href} className={className} onClick={onClick}>
-        {item.label}
-      </a>
-    );
-  }
   return (
     <Link href={item.href} className={className} onClick={onClick}>
       {item.label}
     </Link>
+  );
+}
+
+// "PYQ" button with Papers and Solutions inside it.
+function PyqMenu({ className }: { className: string }) {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <div
+      className="relative"
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setOpen(false)}
+      onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+    >
+      <button type="button" className={cn(className, "inline-flex items-center gap-1")} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        PYQ <ChevronDown className="h-4 w-4" aria-hidden="true" />
+      </button>
+      {open && (
+        <div className="absolute left-0 top-full z-50 mt-1 w-48 rounded-md border bg-popover p-1 shadow-lg">
+          {PYQ_ITEMS.map((item) => (
+            <NavLink key={item.href} item={item} className={cn(className, "block")} onClick={() => setOpen(false)} />
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -55,6 +62,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          <PyqMenu className={linkClass} />
           {NAV_ITEMS.map((item) => (
             <NavLink key={item.href} item={item} className={linkClass} />
           ))}
@@ -76,6 +84,9 @@ export function SiteHeader() {
 
       {open && (
         <nav aria-label="Main" className="border-t border-border/60 px-4 py-2 lg:hidden">
+          {PYQ_ITEMS.map((item) => (
+            <NavLink key={item.href} item={{ ...item, label: `PYQ ${item.label}` }} className={cn(linkClass, "block")} onClick={() => setOpen(false)} />
+          ))}
           {NAV_ITEMS.map((item) => (
             <NavLink key={item.href} item={item} className={cn(linkClass, "block")} onClick={() => setOpen(false)} />
           ))}
