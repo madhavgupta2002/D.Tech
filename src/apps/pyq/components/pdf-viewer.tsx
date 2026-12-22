@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/analytics";
 import { Download, FileText, Beaker } from "lucide-react";
 import { Subject } from "@/apps/pyq/lib/types";
 import { getEmbedUrl, getDownloadUrl } from "@/lib/utils";
@@ -64,6 +65,7 @@ export function PDFViewer({ subject, type }: PDFViewerProps) {
         {downloadUrl && (
           <a
             href={downloadUrl}
+            onClick={() => track("download_click", { resource_type: type === "lab" ? "lab_manual" : "solution", subject_code: subject.code, semester: subject.semester })}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-colors ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"

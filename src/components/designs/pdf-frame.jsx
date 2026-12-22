@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { paperEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
 // Draws the PDF with PDF.js, so the viewer has no Google Drive chrome.
@@ -53,10 +54,15 @@ function Pages({ paper }) {
         canvas.setAttribute('aria-label', `${paper.name}, page ${n} of ${doc.numPages}`)
         await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise
         if (cancelled) return
+        if (n === 1) paperEvent('preview_ready', paper)
         box.appendChild(canvas)
         setStatus('ready')
       }
-    })().catch(() => !cancelled && setStatus('failed'))
+    })().catch(() => {
+      if (cancelled) return
+      paperEvent('preview_fallback', paper, { stage: task ? 'document' : 'library' })
+      setStatus('failed')
+    })
     return () => {
       cancelled = true
       task?.destroy()
@@ -71,8 +77,8 @@ function Pages({ paper }) {
       {status === 'failed' && (
         <div className="absolute inset-0 flex flex-col">
           <div className="flex flex-wrap items-center justify-center gap-3 bg-card p-2 text-sm">
-            <button className="underline" onClick={() => { setStatus('loading'); setAttempt(a => a + 1) }}>Retry preview</button>
-            <a className="underline" href={paper.openUrl} target="_blank" rel="noopener noreferrer">Open in Google Drive</a>
+            <button className="underline" onClick={() => { paperEvent('preview_retry', paper); setStatus('loading'); setAttempt(a => a + 1) }}>Retry preview</button>
+            <a className="underline" href={paper.openUrl} onClick={() => paperEvent('drive_open', paper)} target="_blank" rel="noopener noreferrer">Open in Google Drive</a>
           </div>
           <iframe src={paper.previewUrl} title={paper.name} className="min-h-0 w-full flex-1" />
         </div>

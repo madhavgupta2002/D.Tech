@@ -36,9 +36,9 @@ function ToolCard({ tool }) {
       </span>
     </>
   )
-  if (tool.kind === 'internal') return <Link href={tool.href} className={cardClass}>{body}</Link>
-  if (tool.kind === 'static') return <a href={tool.href} className={cardClass}>{body}</a>
-  return <a href={tool.href} target="_blank" rel="noopener noreferrer" className={cardClass}>{body}</a>
+  if (tool.kind === 'internal') return <Link data-tool={tool.title} href={tool.href} className={cardClass}>{body}</Link>
+  if (tool.kind === 'static') return <a data-tool={tool.title} href={tool.href} className={cardClass}>{body}</a>
+  return <a data-tool={tool.title} href={tool.href} target="_blank" rel="noopener noreferrer" className={cardClass}>{body}</a>
 }
 
 export default function ArchivePage() {

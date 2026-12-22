@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, Download, ExternalLink, Search, X } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button'
+import { paperEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 import { PdfFrame } from '@/components/designs/pdf-frame'
 import { EXAM_LABELS, codeNames, facetOptions } from '@/lib/papers'
@@ -284,10 +285,10 @@ export function PaperLinks({ paper }) {
   const link = cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'gap-1.5 bg-card px-2.5')
   return (
     <>
-      <a href={paper.openUrl} target="_blank" rel="noopener noreferrer" className={link} aria-label="Open paper in Google Drive">
+      <a href={paper.openUrl} onClick={() => paperEvent('drive_open', paper)} target="_blank" rel="noopener noreferrer" className={link} aria-label="Open paper in Google Drive">
         <ExternalLink className="h-4 w-4" aria-hidden="true" /> Open
       </a>
-      <a href={paper.downloadUrl} target="_blank" rel="noopener noreferrer" className={link} aria-label="Download PDF">
+      <a href={paper.downloadUrl} onClick={() => paperEvent('download_click', paper)} target="_blank" rel="noopener noreferrer" className={link} aria-label="Download PDF">
         <Download className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">Download</span>
       </a>
     </>

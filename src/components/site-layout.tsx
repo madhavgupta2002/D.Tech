@@ -6,7 +6,7 @@ import { GoogleAnalytics } from '@/components/google-analytics';
 const inter = Inter({ subsets: ['latin'] });
 
 // Shared <html>/<body> shell for App Router route groups: theme, header and analytics.
-export function SiteLayout({ children, gaId }: { children: React.ReactNode; gaId: string }) {
+export function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
@@ -16,7 +16,7 @@ export function SiteLayout({ children, gaId }: { children: React.ReactNode; gaId
             {children}
           </div>
         </ThemeProvider>
-        <GoogleAnalytics GA_MEASUREMENT_ID={gaId} />
+        <GoogleAnalytics />
       </body>
     </html>
   );

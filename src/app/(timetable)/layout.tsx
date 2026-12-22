@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function TimetableLayout({ children }: { children: React.ReactNode }) {
-  return <SiteLayout gaId="G-S6X2BQQHXE">{children}</SiteLayout>;
+  return <SiteLayout>{children}</SiteLayout>;
 }

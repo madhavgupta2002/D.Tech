@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function PyqLayout({ children }: { children: React.ReactNode }) {
-  return <SiteLayout gaId="G-08P16MS25G">{children}</SiteLayout>;
+  return <SiteLayout>{children}</SiteLayout>;
 }

@@ -1,3 +1,4 @@
+import { paperEvent, useCatalogSearch } from '@/lib/analytics'
 import Head from 'next/head'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { FileText, X } from 'lucide-react'
@@ -205,6 +206,12 @@ function CodeGroup({ group, name, selected, onOpen }) {
 export default function QuestionPapers() {
   const state = usePapers({ interpret })
   const { papers, filters, active, setFilters, results, paper, openPaper, closePaper } = state
+  useCatalogSearch('paper', filters.q, results.length, {
+    ...Object.fromEntries(FACETS.filter(f => active[f] && papers?.some(p => p[f] === active[f])).map(f => [f === 'code' ? 'subject_code' : f, active[f]]))
+  }, state.ready)
+  useEffect(() => {
+    if (paper) paperEvent('resource_open', paper)
+  }, [paper])
   const desktop = useMediaQuery('(min-width: 1024px)')
   const pane = useRef(null)
   const names = useMemo(() => codeNames(papers || []), [papers])

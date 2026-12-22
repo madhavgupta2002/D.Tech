@@ -1,5 +1,6 @@
 "use client";
 
+import { track, useCatalogSearch } from "@/lib/analytics";
 import { useState } from "react";
 import { SubjectList } from "@/apps/pyq/components/subject-list";
 import { PDFViewer } from "@/apps/pyq/components/pdf-viewer";
@@ -21,6 +22,7 @@ export function Browser({ mode }: { mode: "pyq" | "lab" }) {
   const activeTab = mode;
 
   const handleSelect = (code: string) => {
+    track("resource_open", { resource_type: mode === "lab" ? "lab_manual" : "solution", subject_code: code, semester: data[code].semester });
     setSelectedSubject(code);
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -42,6 +44,7 @@ export function Browser({ mode }: { mode: "pyq" | "lab" }) {
     return acc;
   }, {} as GroupedSubjects);
 
+  useCatalogSearch(mode === "lab" ? "lab_manual" : "solution", searchQuery, Object.values(filteredAndGroupedSubjects).flat().length, { department: currentDepartment });
   const selectedSubjectData = selectedSubject ? data[selectedSubject] : null;
   const hasSelection = Boolean(selectedSubject && selectedSubjectData);
 

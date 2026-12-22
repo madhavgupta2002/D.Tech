@@ -18,7 +18,7 @@ export default function App({ Component, pageProps }) {
           <Component {...pageProps} />
         </main>
       </div>
-      <GoogleAnalytics GA_MEASUREMENT_ID="G-V1LK36Z65D" />
+      <GoogleAnalytics />
     </ThemeProvider>
   )
 }

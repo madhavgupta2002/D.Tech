@@ -251,7 +251,7 @@ const TimetableGenerator = () => {
                                 </li>
                             ))}
                         </ul>
-                        <Button onClick={fillTimetable} className="mt-4">Fill Timetable</Button>
+                        <Button data-action="timetable_generate" onClick={fillTimetable} className="mt-4">Fill Timetable</Button>
                     </div>
                 )}
             </section>
@@ -329,7 +329,7 @@ const TimetableGenerator = () => {
                         </table>
                     </div>
                 </div>
-                <Button variant="outline" onClick={handlePrint} className="mt-4">
+                <Button variant="outline" data-action="timetable_print" onClick={handlePrint} className="mt-4">
                     <Printer className="mr-2 h-4 w-4" aria-hidden="true" />
                     Print Timetable
                 </Button>
